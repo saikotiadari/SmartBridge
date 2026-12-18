@@ -1,0 +1,12 @@
+# The site lives in a subfolder of the repo, so tell Netlify where to build it.
+[build]
+  base = "Book-a-Doctor-App/Client"
+  command = "npm install --include=dev && npm run build"
+  publish = "dist"
+
+# Single-page app: send every route (e.g. /login, /userhome) to index.html
+# so React Router can handle it instead of Netlify returning "Page not found".
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
